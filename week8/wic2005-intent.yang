@@ -53,6 +53,10 @@ module wic2005-intent {
         when "../protocol = 'tcp' or ../protocol = 'udp'";
         type inet:port-number { range "1..65535"; }
       }
-    }
-  }
-}
+    }                                  // closes list acl
+
+    must "count(acl[action = 'permit']) >= 1" { error-message "Need at least one permit entry"; }
+    must "count(acl[action = 'deny']) >= 1"   { error-message "Need at least one deny entry"; }
+    must "count(acl[port]) >= 1"              { error-message "Need at least one entry with a port"; }
+  }                                    // closes container intent
+}                                      // closes module
