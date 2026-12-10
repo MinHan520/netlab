@@ -9,6 +9,7 @@ module wic2005-intent {
   contact "Min Han";
   description "Schema for my Week 7 intent.yaml.";
 
+  revision 2026-12-11 { description "Add optional log flag to ACL entries."; }
   revision 2026-12-10 { description "Initial model."; }
 
   typedef my-prefix {
@@ -52,6 +53,11 @@ module wic2005-intent {
       leaf port {
         when "../protocol = 'tcp' or ../protocol = 'udp'";
         type inet:port-number { range "1..65535"; }
+      }
+      leaf log {
+        type boolean;
+        default "false";
+        description "Log packets that match this entry.";
       }
     }                                  // closes list acl
 
