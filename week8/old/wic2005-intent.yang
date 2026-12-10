@@ -1,0 +1,62 @@
+module wic2005-intent {
+  yang-version 1.1;
+  namespace "urn:wic2005:intent";
+  prefix wi;
+
+  import ietf-inet-types { prefix inet; }
+
+  organization "WIC2005";
+  contact "Min Han";
+  description "Schema for my Week 7 intent.yaml.";
+
+  revision 2026-12-10 { description "Initial model."; }
+
+  typedef my-prefix {
+    type inet:ipv4-prefix {
+      pattern '10\.16\.[0-9.]+/(1[6-9]|2[0-9]|3[0-2])';
+    }
+    description "An IPv4 prefix inside my block 10.16.0.0/16.";
+  }
+
+  container intent {
+    leaf student_id_last4 {
+      type string { pattern '[0-9]{4}'; }
+      mandatory true;
+    }
+
+    list vlans {
+      key "id";
+      min-elements 6;
+      leaf id { type uint16 { range "2..4094"; } }
+      leaf name {
+        mandatory true;
+        type string { length "1..32"; pattern '[A-Za-z0-9_-]+'; }
+      }
+    }
+
+    list acl {
+      key "description";
+      ordered-by user;
+      min-elements 4;
+      leaf description { type string { length "1..max"; } }
+      leaf action {
+        mandatory true;
+        type enumeration { enum permit; enum deny; }
+      }
+      leaf protocol {
+        type enumeration { enum tcp; enum udp; enum icmp; enum any; }
+        default "any";
+      }
+      leaf src { mandatory true; type my-prefix; }
+      leaf dst { mandatory true; type my-prefix; }
+      leaf port {
+        when "../protocol = 'tcp' or ../protocol = 'udp'";
+        type inet:port-number { range "1..65535"; }
+      }
+    }                                  // closes list acl
+
+    must "count(acl[action = 'permit']) >= 1" { error-message "Need at least one permit entry"; }
+    must "count(acl[action = 'deny']) >= 1"   { error-message "Need at least one deny entry"; }
+    must "count(acl[port]) >= 1"              { error-message "Need at least one entry with a port"; }
+  }                                    // closes container intent
+}                                      // closes module
