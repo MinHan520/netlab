@@ -11,13 +11,18 @@
 # Anything on the API that ISN'T here is removed by sync.py (except VLAN 1): this file is the
 # whole truth, like Week 2's network.yaml.
 
-student_id_last4: "4207"
+student_id_last4: "5016"
 
 vlans:
   - {id: 10, name: users}
   - {id: 20, name: servers}
   - {id: 30, name: guests}
+  - {id: 40, name: printers}
+  - {id: 50, name: voice}
+  - {id: 60, name: mgmt}
 
 acl:
   - {action: deny, src: 10.7.30.0/24, dst: 10.7.20.0/24, protocol: tcp, port: 22, description: guests-no-ssh}
-  - {action: permit, src: 10.7.10.0/24, dst: 10.7.20.0/24, protocol: tcp, port: 443, description: users-to-servers-https}
+  - {action: permit, src: 10.16.10.0/24, dst: 10.16.20.0/24, protocol: tcp, port: 443, description: users-to-servers-https}
+  - {action: permit, src: 10.16.10.0/24, dst: 10.16.20.0/24, protocol: udp, port: 53, description: users-to-servers-dns}
+  - {action: deny, src: 10.16.30.0/24, dst: 10.16.60.0/24, protocol: any, description: guests-no-mgmt}
