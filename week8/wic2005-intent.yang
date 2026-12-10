@@ -1,0 +1,20 @@
+module wic2005-intent {
+  yang-version 1.1;
+  namespace "urn:wic2005:intent";
+  prefix wi;
+
+  import ietf-inet-types { prefix inet; }
+
+  organization "WIC2005";
+  contact "Min Han";
+  description "Schema for my Week 7 intent.yaml.";
+
+  revision 2026-12-10 { description "Initial model."; }
+
+  container intent {
+    leaf student_id_last4 {
+      type string { pattern '[0-9]{4}'; }
+      mandatory true;
+    }
+  }
+}
