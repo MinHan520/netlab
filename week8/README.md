@@ -67,9 +67,11 @@ python3 sync.py intent.yaml --dry-run
   create acl users-to-servers-dns: HTTP 422
   MISMATCH: 1 change(s) still needed.
   ```
-  So the **model accepts it but the lab API rejects it with 422 code**: the API does a real address check
-  (host bits must be zero) that my schema cannot express. The gate passed an intent that the network
-  then refused, which shows the schema is a first check, not the only one.
+  So the **model accepts it but the lab API rejects it**:
+  `422 {"error": "dst must be a network in CIDR form, such as 10.0.10.0/24"}`.
+  The API checks that the host bits are zero, which my schema cannot express with a text
+  pattern. The gate passed an intent that the network then refused, which shows the schema
+  is a first check, not the only one.
 
 - **Rules that need context outside the file**, such as "this subnet belongs to a VLAN that exists" or
   "ACL entries don't shadow each other", need arithmetic or knowledge of the network that YANG `must`
