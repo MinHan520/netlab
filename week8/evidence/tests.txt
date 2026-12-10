@@ -1,0 +1,19 @@
+ok    bad-acl-duplicate-description.yaml            Duplicate instance of "acl". (/wic2005-intent:intent/acl[description='users-to-servers-htt
+ok    bad-address-no-prefix.yaml                    Unsatisfied pattern - "10.16.10.5" does not conform to "(([0-9]|[1-9][0-9]|1[0-9][0-9]|2[0
+ok    bad-address-outside-block.yaml                Unsatisfied pattern - "10.99.10.0/24" does not conform to "10\.16\.[0-9.]+/(1[6-9]|2[0-9]|
+ok    bad-missing-description.yaml                  List instance is missing its key "description". (/wic2005-intent:intent/acl) (line 61)
+ok    bad-no-deny.yaml                              Need at least one deny entry (/wic2005-intent:intent)
+ok    bad-no-permit.yaml                            Need at least one permit entry (/wic2005-intent:intent)
+ok    bad-no-port-entry.yaml                        Need at least one entry with a port (/wic2005-intent:intent)
+ok    bad-port-on-icmp.yaml                         When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-inten
+ok    bad-port-out-of-range.yaml                    Value "70000" is out of type uint16 min/max bounds. (/wic2005-intent:intent/acl/port) (lin
+ok    bad-port-zero.yaml                            Unsatisfied range - value "0" is out of the allowed range. (/wic2005-intent:intent/acl/por
+ok    bad-protocol-unknown.yaml                     Invalid enumeration value "gre". (/wic2005-intent:intent/acl/protocol) (line 59)
+ok    bad-too-few-acl.yaml                          Too few "acl" instances. (/wic2005-intent:intent/acl[description='users-to-servers-dns'])
+ok    bad-too-few-vlans.yaml                        Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
+ok    bad-vlan-duplicate-id.yaml                    Duplicate instance of "vlans". (/wic2005-intent:intent/vlans[id='50']) (line 64)
+ok    bad-vlan-id-range.yaml                        Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlan
+ok    bad-vlan-name-chars.yaml                      Unsatisfied pattern - "guest wifi!" does not conform to "[A-Za-z0-9_-]+". (/wic2005-intent
+ok    bad-vlan-name-too-long.yaml                   Unsatisfied length - string "guests-network-for-visitors-12345" length is not allowed. (/w
+ok    good.yaml                                     
+All tests behaved as expected.

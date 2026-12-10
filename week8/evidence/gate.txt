@@ -1,0 +1,6 @@
+REJECTED by the YANG model: tests/bad-no-deny.yaml
+libyang err : Need at least one deny entry (/wic2005-intent:intent)
+No plan made, no API request sent.
+REJECTED by the YANG model: tests/bad-no-deny.yaml
+libyang err : Need at least one deny entry (/wic2005-intent:intent)
+No plan made, no API request sent.
